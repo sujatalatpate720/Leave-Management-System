@@ -1,9 +1,10 @@
 import './App.css'
+import LoginPage from './pages/Login/Login'
 
 function App(){
   return(
     <div>
-      <h1>Leave Management System</h1>
+      <LoginPage />
     </div>
   )
 
