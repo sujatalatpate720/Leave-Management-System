@@ -1,9 +1,9 @@
 import { useState } from "react";
 import {useNavigate} from "react-router-dom";
-function LoginPage()
+function Login()
 {
     const[email, setEmail] = useState("sujata.latpate@gmail.com");
-    const[password, setPassword] = useState("Sujata@123 ");
+    const[password, setPassword] = useState("Sujata@123");
     const[error, setError] = useState("");
 
     const navigate = useNavigate();
@@ -42,4 +42,4 @@ function LoginPage()
     )
 }
 
-export default LoginPage;
+export default Login;
