@@ -1,45 +1,130 @@
-import { useState } from "react";
-import {useNavigate} from "react-router-dom";
-function Login()
-{
-    const[email, setEmail] = useState("sujata.latpate@gmail.com");
-    const[password, setPassword] = useState("Sujata@123");
-    const[error, setError] = useState("");
+import {useMsal} from "@azure/msal-react";
+import {
+  InteractionRequiredAuthError,
+  InteractionStatus
+} from "@azure/msal-browser";
+import { loginRequest, apiRequest } from "../../config/authConfig";
+import { useAuth } from "../../context/authContext";
+import { useNavigate } from "react-router-dom";
+import style from "./Login.module.css"
+import { useState, useEffect } from "react";
 
-    const navigate = useNavigate();
 
-    const handleSubmit = (e) =>{
-        //1. stop  the browser from reload the page 
-          e.preventDefault();
+function Login() {
+  const { instance, accounts, inProgress } = useMsal();
+  const { loginUser } = useAuth();
+  const navigate = useNavigate();
 
-          if(email && password)
-          {
-            setError("");
-            navigate("/dashboard");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (
+      inProgress !== InteractionStatus.None ||
+      accounts.length === 0
+    ) {
+      return;
+    }
+
+    const authenticateUser = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        // Step 1: Set active Microsoft account
+        const account = accounts[0];
+        instance.setActiveAccount(account);
+
+        // Step 2: Obtain backend API access token
+        let tokenResponse;
+
+        try {
+          tokenResponse = await instance.acquireTokenSilent({
+            ...apiRequest,
+            account
+          });
+        } catch (err) {
+          if (err instanceof InteractionRequiredAuthError) {
+            await instance.acquireTokenRedirect({
+              ...apiRequest,
+              account
+            });
+            return;
           }
-          else{
-            setError("Invalid email or password");
-          }
+
+          throw err;
         }
 
-    return(
-        <div>
-            <h1>Leave Management System</h1>
-            <h2>Login</h2>
-            <form onSubmit={handleSubmit}>
-            <label id={email}>Username</label>
-            <br/>
-            <input type={email} placeholder="Email" onChange={(e)=>setEmail(e.target.value)} />
-            <br/>
-            <label id={password}>Password</label>
-            <br/> 
-            <input type={password} placeholder="Password" onChange={(e)=>setPassword(e.target.value)} />
-            <br/>
-            <button>Submit</button>
-            </form>
-             {error && <p style={{ color: "red" }}>{error}</p>}
-        </div>
-    )
+        const accessToken = tokenResponse.accessToken;
+
+        // Step 3: Call backend login API
+        const response = await fetch(
+          "http://localhost:5000/api/auth/login",
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${accessToken}`
+            }
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.message || "Authentication failed"
+          );
+        }
+
+        // Step 4: Save user information
+        loginUser(data.user);
+
+        // Step 5: Navigate based on role
+        if (data.user.roles?.includes("HR")) {
+          navigate("/hr-dashboard", { replace: true });
+        } else if (data.user.roles?.includes("Supervisor")) {
+          navigate("/supervisor-dashboard", { replace: true });
+        } else {
+          navigate("/employee-dashboard", { replace: true });
+        }
+
+      } catch (err) {
+        console.error("Authentication error:", err);
+        setError(err.message || "Something went wrong");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    authenticateUser();
+
+  }, [instance, accounts, inProgress, loginUser, navigate]);
+
+  const handleLogin = async () => {
+    setError("");
+
+    try {
+      await instance.loginRedirect(loginRequest);
+    } catch (err) {
+      setError(err.message);
+    }
+  };
+
+  return (
+    <div>
+      <h2>Leave Management System</h2>
+
+      {error && <p style={{ color: "red" }}>{error}</p>}
+
+      <button
+        onClick={handleLogin}
+        className={style.login}
+        disabled={loading}
+      >
+        {loading ? "Signing in..." : "Login with Microsoft"}
+      </button>
+    </div>
+  );
 }
 
 export default Login;
