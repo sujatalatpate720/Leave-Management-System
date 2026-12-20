@@ -1,13 +1,14 @@
-import './App.css'
+import './App.css';
+import Dashboard from './pages/Dashboard';
+import ManagerDashboard from './pages/ManagerDashboard/ManagerDashboard';
 
-function App(){
-  return(
+function App() {
+  return (
     <div>
-      <h1>Leave Management System</h1>
+      {/*<Dashboard/>*/}
+      <ManagerDashboard />
     </div>
-  )
-
+  );
 }
 
-
-export default App
+export default App;
