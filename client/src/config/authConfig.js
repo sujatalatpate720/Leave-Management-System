@@ -8,11 +8,14 @@ export const msalConfig = {
   }
 };
 
+// Microsoft login
 export const loginRequest = {
+  scopes: ["openid", "profile", "email"]
+};
+
+// Backend API permission
+export const apiRequest = {
   scopes: [
-    "openid",
-    "profile",
-    "email",
     `api://${import.meta.env.VITE_API_CLIENT_ID}/access_as_user`
   ]
 };

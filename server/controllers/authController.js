@@ -1,10 +1,11 @@
-const {getUserRole} = require("../services/roleService");
+
+const { getUserRole } = require("../services/roleService");
 
 const login = async (req, res) => {
     try {
-        const {oid, email, tenantId} = req.user;
+        const { oid, email, tenantId } = req.user;
 
-        const role = await getUserRole(email);
+        const roles = await getUserRole(email);
 
         res.status(200).json({
             message: "Login successful",
@@ -12,17 +13,17 @@ const login = async (req, res) => {
                 oid,
                 email,
                 tenantId,
-                role
+                roles
             }
         });
-    }
-    catch(error)
-    {
-         res.status(500).json({
-            message: "Login failed",
-            error: error.message
+
+    } catch (error) {
+        console.error("Login error:", error);
+
+        res.status(500).json({
+            message: "Internal server error"
         });
     }
-}
+};
 
-module.exports = {login};
+module.exports = { login };

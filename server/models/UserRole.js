@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 
 const userRoleSchema = new mongoose.Schema(
@@ -5,7 +6,7 @@ const userRoleSchema = new mongoose.Schema(
         email: {
             type: String,
             required: true,
-            lowerCase: true,
+            lowercase: true,
             trim: true
         },
 
@@ -20,10 +21,10 @@ const userRoleSchema = new mongoose.Schema(
     }
 );
 
-// prevent duplicate role assignment
+// Prevent duplicate role assignment
 userRoleSchema.index(
-    {email:1, role:1},
-    {unique: true}
+    { email: 1, role: 1 },
+    { unique: true }
 );
 
 module.exports = mongoose.model("UserRole", userRoleSchema);
