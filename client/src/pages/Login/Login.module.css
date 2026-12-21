@@ -1,5 +1,201 @@
-.login
-{
-    border: 1px solid blue;
-    background-color: aqua;
+
+/* Main Page */
+
+.loginPage {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #f7f6fc;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 30px 20px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Login Card */
+
+.loginCard {
+  width: 100%;
+  max-width: 500px;
+  min-height: 520px;
+
+  background-color: #ffffff;
+  border-radius: 24px;
+
+  padding: 42px 40px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+}
+
+/* Company Logo */
+
+.companyLogo{
+    width: 100px;
+    height: 50px;
+    padding-bottom: 50px;
+}
+
+
+.logoWebsite {
+  color: #e5e7eb;
+  font-size: 10px;
+}
+
+/* Application Title */
+
+.title {
+  color: #171717;
+  font-size: 27px;
+  font-weight: 650;
+  text-align: center;
+  margin: 0 0 15px;
+}
+
+/* Description */
+
+.description {
+  color: #666674;
+  font-size: 16px;
+  line-height: 1.75;
+
+  text-align: center;
+
+  margin: 0 0 30px;
+}
+
+/* Microsoft Login Button */
+
+.login {
+  width: 100%;
+  min-height: 59px;
+
+  background-color: #ffffff;
+  color: #171717;
+
+  border: 1px solid #d5d5d5;
+  border-radius: 14px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.login:hover:not(:disabled) {
+  background-color: #f7f7f7;
+  border-color: #999999;
+}
+
+.login:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Microsoft Four-Color Logo */
+
+.microsoftIcon {
+  display: grid;
+  grid-template-columns: repeat(2, 11px);
+  grid-template-rows: repeat(2, 11px);
+  gap: 2px;
+}
+
+.microsoftIcon span:nth-child(1) {
+  background-color: #f25022;
+}
+
+.microsoftIcon span:nth-child(2) {
+  background-color: #7fba00;
+}
+
+.microsoftIcon span:nth-child(3) {
+  background-color: #00a4ef;
+}
+
+.microsoftIcon span:nth-child(4) {
+  background-color: #ffb900;
+}
+
+/* Error Message */
+
+.error {
+  width: 100%;
+  box-sizing: border-box;
+
+  background-color: #fcecec;
+  color: #c53030;
+
+  border-radius: 10px;
+
+  padding: 15px;
+  margin-top: 17px;
+
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Security Information */
+
+.security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  color: #92929d;
+  font-size: 14px;
+
+  margin-top: 45px;
+}
+
+/* Footer */
+
+.footer {
+  color: #92929d;
+  font-size: 14px;
+
+  margin-top: 25px;
+  text-align: center;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+  .loginCard {
+    max-width: 100%;
+    min-height: auto;
+    padding: 35px 24px;
+    border-radius: 18px;
+  }
+
+  .title {
+    font-size: 23px;
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .login {
+    font-size: 15px;
+  }
 }

@@ -3,6 +3,7 @@ import {
   InteractionRequiredAuthError,
   InteractionStatus
 } from "@azure/msal-browser";
+import logo from "../../assets/3.png"
 import { loginRequest, apiRequest } from "../../config/authConfig";
 import { useAuth } from "../../context/authContext";
 import { useNavigate } from "react-router-dom";
@@ -56,6 +57,7 @@ function Login() {
         }
 
         const accessToken = tokenResponse.accessToken;
+        console.log(accessToken)
 
         // Step 3: Call backend login API
         const response = await fetch(
@@ -65,8 +67,10 @@ function Login() {
             headers: {
               Authorization: `Bearer ${accessToken}`
             }
+           
           }
         );
+        console.log(response)
 
         const data = await response.json();
 
@@ -110,21 +114,65 @@ function Login() {
     }
   };
 
-  return (
-    <div>
-      <h2>Leave Management System</h2>
+return (
+  <div className={style.loginPage}>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+    <div className={style.loginCard}>
 
+      {/* Company Logo */}
+      
+      <img src={logo} className={style.companyLogo}/>
+      {/* Application Title */}
+      <h1 className={style.title}>
+        Leave Management System
+      </h1>
+
+      {/* Description */}
+      <p className={style.description}>
+        Manage your leave applications, leave balances,
+        holidays in one place.
+        Sign in with your RLAI Microsoft account to continue.
+      </p>
+
+      {/* Microsoft Login Button */}
       <button
         onClick={handleLogin}
         className={style.login}
-        disabled={loading}
+        disabled={loading || inProgress !== InteractionStatus.None}
       >
-        {loading ? "Signing in..." : "Login with Microsoft"}
+        <span className={style.microsoftIcon}>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+
+        {loading ? "Signing in..." : "Sign in with Microsoft"}
       </button>
+
+      {/* Error Message */}
+      {error && (
+        <div className={style.error}>
+          {error}
+        </div>
+      )}
+
+      {/* Security Information */}
+      <div className={style.security}>
+        <span>🔒</span>
+        <span>Secured by Microsoft Entra ID</span>
+      </div>
+
     </div>
-  );
+
+    {/* Footer */}
+    <div className={style.footer}>
+      © RLAI · rightleft.ai
+    </div>
+
+  </div>
+);
+
 }
 
 export default Login;

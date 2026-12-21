@@ -16,13 +16,13 @@ const login = async (req, res) => {
             }
         });
     }
-    catch(error)
-    {
-         res.status(500).json({
-            message: "Login failed",
-            error: error.message
-        });
-    }
+   catch (error) {
+    console.error("Login controller error:", error);
+
+    res.status(500).json({
+        message: "Unable to retrieve user information"
+    });
+}
 }
 
 module.exports = {login};
