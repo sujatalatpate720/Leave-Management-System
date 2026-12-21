@@ -1,8 +1,9 @@
-const {getUserRole} = require("../services/roleService");
+
+const { getUserRole } = require("../services/roleService");
 
 const login = async (req, res) => {
     try {
-        const {oid, email, tenantId} = req.user;
+        const { oid, email, tenantId } = req.user;
 
         const roles = await getUserRole(email);
 
@@ -15,14 +16,14 @@ const login = async (req, res) => {
                 roles
             }
         });
+
+    } catch (error) {
+        console.error("Login error:", error);
+
+        res.status(500).json({
+            message: "Internal server error"
+        });
     }
-   catch (error) {
-    console.error("Login controller error:", error);
+};
 
-    res.status(500).json({
-        message: "Unable to retrieve user information"
-    });
-}
-}
-
-module.exports = {login};
+module.exports = { login };
