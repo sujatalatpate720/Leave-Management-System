@@ -1,13 +1,9 @@
-import './App.css'
 
-function App(){
-  return(
-    <div>
-      <h1>Leave Management System</h1>
-    </div>
-  )
+import "./App.css";
+import Home from "./components/Home/Home";
 
+function App() {
+  return <Home />;
 }
 
-
-export default App
+export default App;

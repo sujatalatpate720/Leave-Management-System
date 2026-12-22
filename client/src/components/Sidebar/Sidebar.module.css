@@ -1,0 +1,67 @@
+
+
+.appSidebar {
+  width: 250px;
+  min-width: 250px;
+  height: 100vh;
+  background-color: #193b60;
+  padding: 25px 14px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+
+.sidebarMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 50px;
+}
+.sidebarMenuItem {
+  display: flex;
+  align-items: center;
+  width: 80%;
+  height: 30px;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  margin-left: 20px;
+  gap: 12px;
+  border: none;
+  border-radius: 8px;
+
+  background-color: #87CEEB;
+  color: #193b60;
+
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.sidebarMenuItem:hover {
+  background-color: #5bbde5;
+  color: white;
+}
+
+.sidebarMenuItem.active {
+  background-color: #2196c9;
+  color: white;
+}
+
+
+
+.sidebarIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  min-width: 22px;
+}
+
+.menuText {
+  flex: 1;
+  line-height: 1.4;
+}
