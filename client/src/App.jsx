@@ -1,42 +1,42 @@
-import { BrowserRouter, Routes ,Route } from 'react-router-dom'
 
-import Login from './pages/Login/Login'
-import EmployeeDashboard from './components/EmployeeDashboard/employeeDashboard'
-import HRDashboard from './components/HRDashboard.jsx/hrDashboard'
-import ProtectedRoute from './components/ProtectedRoute';
-import { useAuth } from './context/authContext';
+import "./App.css";
 
-function App(){
-   const {user} = useAuth();
-  return(
-    <BrowserRouter>
-      <Routes>
-        <Route path='/' element={<Login />} />
-        <Route element={
-          <ProtectedRoute
-          user={user}
-          allowedRoles={["Employee"]}
-          />
-        }>
-          <Route
-          path='/employee-dashboard'
-          element={<EmployeeDashboard />}
-          />
-            </Route>
-          <Route element={
-            <ProtectedRoute
-            user={user}
-            allowedRoles={["HR"]}
-            />
-          }><Route path='hr-dashboard'
-          element={<HRDashboard />}
-          />
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  )
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
 
+import Login from "./pages/Login/Login";
+import Home from "./components/Home/Home";
+
+import { useAuth } from "./context/authContext";
+
+function AppContent() {
+  const { user } = useAuth();
+
+  return (
+    <Routes>
+      <Route
+        path="/"
+        element={user ? <Home /> : <Login />}
+      />
+
+      <Route
+        path="*"
+        element={<Navigate to="/" replace />}
+      />
+    </Routes>
+  );
 }
 
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
+  );
+}
 
-export default App
+export default App;

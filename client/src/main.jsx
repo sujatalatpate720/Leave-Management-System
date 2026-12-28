@@ -5,12 +5,15 @@ import { MsalProvider } from "@azure/msal-react";
 
 import "./index.css";
 import App from "./App.jsx";
+
 import { msalInstance } from "./config/msalInstance.js";
 import { AuthProvider } from "./context/authContext.jsx";
 
 async function initializeMsal() {
+  // Initialize Microsoft authentication
   await msalInstance.initialize();
 
+  // Handle response after Microsoft redirects back
   const response = await msalInstance.handleRedirectPromise();
 
   if (response?.account) {
@@ -23,6 +26,7 @@ async function initializeMsal() {
     }
   }
 
+  // Render React application
   createRoot(document.getElementById("root")).render(
     <StrictMode>
       <MsalProvider instance={msalInstance}>
@@ -34,4 +38,6 @@ async function initializeMsal() {
   );
 }
 
-initializeMsal().catch(console.error);
+initializeMsal().catch((error) => {
+  console.error("MSAL initialization failed:", error);
+});

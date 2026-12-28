@@ -1,41 +1,45 @@
-
 const express = require("express");
-const dotenv = require("dotenv");
 const cors = require("cors");
+require("dotenv").config();
+
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
-
-dotenv.config();
+const menuRoutes = require("./routes/menuRoutes");
+const leaveRoutes = require("./routes/leaveRoutes");
+const leaveBalanceRoutes = require("./routes/leaveBalanceRoutes");
 
 const app = express();
 
 app.use(cors({
-    origin: "http://localhost:5173"
+  origin: "http://localhost:5173"
 }));
 
 app.use(express.json());
 
+// API routes
 app.use("/api/auth", authRoutes);
+app.use("/api/menus", menuRoutes);
+app.use("/api/leaves", leaveRoutes);
+app.use("/api/leave-balances", leaveBalanceRoutes);
 
 app.get("/", (req, res) => {
-    res.json({
-        message: "Leave Management Backend is running"
-    });
+  res.send("Leave Management System API is running");
 });
 
-const server = async () => {
-    try {
-        await connectDB();
+// Start server after MongoDB connection
+const startServer = async () => {
+  try {
+    await connectDB();
 
-        const PORT = process.env.PORT || 5000;
+    const PORT = process.env.PORT || 5000;
 
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
-        });
-    } catch (error) {
-        console.error("Server startup failed:", error);
-        process.exit(1);
-    }
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+  }
 };
 
-server();
+startServer();

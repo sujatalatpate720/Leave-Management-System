@@ -16,3 +16,11 @@ body,
 body {
   min-height: 100vh;
 }
+
+#root {
+  max-width: none;
+  min-height: 100vh;
+  text-align: left;
+  border: none;
+  box-sizing: border-box;
+}

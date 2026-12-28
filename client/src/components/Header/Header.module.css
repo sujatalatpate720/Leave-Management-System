@@ -1,0 +1,86 @@
+
+.appHeader {
+  height: 70px;
+  min-height: 70px;
+  width: 100%;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 25px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.headerBrand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.companyLogo {
+  width: 85px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.headerBrand h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #193b60;
+}
+.employeeProfile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding-right: 20px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mobileMenuButton {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #173B63;
+  cursor: pointer;
+  padding: 5px;
+}
+
+@media (max-width: 768px) {
+  .appHeader {
+    padding: 0 12px;
+    height: 70px;
+    min-height: 70px;
+  }
+
+  .headerBrand {
+    gap: 8px;
+  }
+
+  .companyLogo {
+    width: 55px;
+    height: 42px;
+  }
+
+  .headerBrand h3 {
+    font-size: 12px;
+  }
+
+  .mobileMenuButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .employeeProfile {
+    margin-left: auto;
+    padding-right: 8px;
+    font-size: 11px;
+  }
+}

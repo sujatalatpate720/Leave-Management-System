@@ -57,8 +57,6 @@ function Login() {
         }
 
         const accessToken = tokenResponse.accessToken;
-        console.log(accessToken)
-
         // Step 3: Call backend login API
         const response = await fetch(
           "http://localhost:5000/api/auth/login",
@@ -70,7 +68,6 @@ function Login() {
            
           }
         );
-        console.log(response)
 
         const data = await response.json();
 
@@ -84,13 +81,7 @@ function Login() {
         loginUser(data.user);
 
         // Step 5: Navigate based on role
-        if (data.user.roles?.includes("HR")) {
-          navigate("/hr-dashboard", { replace: true });
-        } else if (data.user.roles?.includes("Supervisor")) {
-          navigate("/supervisor-dashboard", { replace: true });
-        } else {
-          navigate("/employee-dashboard", { replace: true });
-        }
+       navigate("/", { replace: true });
 
       } catch (err) {
         console.error("Authentication error:", err);

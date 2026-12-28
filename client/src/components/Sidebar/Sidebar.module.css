@@ -1,0 +1,85 @@
+.appSidebar {
+  width: 250px;
+  min-width: 250px;
+  height: 100vh;
+  background-color: #173B63;
+  padding: 25px 14px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.sidebarMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 50px;
+}
+
+.sidebarMenuItem {
+  display: flex;
+  align-items: center;
+  width: 90%;
+  height: 42px;
+  padding: 10px 14px;
+  margin-left: 10px;
+  gap: 12px;
+  border: none;
+  border-radius: 6px;
+
+  background-color: #DCEBFA;
+  color: #173B63;
+
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.sidebarMenuItem:hover {
+  background-color: #A9CBEF;
+  color: #102F50;
+}
+
+.sidebarMenuItem.active {
+  background-color: #2D6599;
+  color: #FFFFFF;
+}
+
+.sidebarIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  min-width: 22px;
+}
+
+.menuText {
+  flex: 1;
+  line-height: 1.4;
+}/* Mobile sidebar behavior */
+@media (max-width: 768px) {
+  .appSidebar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 250px;
+    min-width: 250px;
+    height: calc(100vh - 70px);
+    z-index: 1000;
+
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .appSidebar.sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .sidebarMenu {
+    margin-top: 20px;
+  }
+}
