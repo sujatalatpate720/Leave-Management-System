@@ -11,12 +11,11 @@ import TeamLeaveBalance from "./components/TeamLeaveBalance";
 import RejectLeaveRequest from "./components/RejectLeaveRequest";
 
 function ManagerDashboard() {
-  const [profileOpen, setProfileOpen] = useState(false);
   const [activePage, setActivePage] = useState("dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
 
-  // Page change and close mobile menu
-  const handlePageChange = (page) => {
+  const changePage = (page) => {
     setActivePage(page);
     setMenuOpen(false);
   };
@@ -25,68 +24,41 @@ function ManagerDashboard() {
     <div className={styles["dashboard-container"]}>
 
       {/* Sidebar */}
-      <aside
-        className={`${styles.sidebar} ${
-          menuOpen ? styles["sidebar-open"] : ""
-        }`}
-      >
-
+      <aside className={`${styles.sidebar} ${menuOpen ? styles["sidebar-open"] : ""}`}>
         <nav className={styles["sidebar-nav"]}>
 
-          <button
-            className={styles["sidebar-button"]}
-            onClick={() => handlePageChange("pending")}
-          >
+          <button className={styles["sidebar-button"]} onClick={() => changePage("pending")}>
             Pending Requests
           </button>
 
-          <button
-            className={styles["sidebar-button"]}
-            onClick={() => handlePageChange("search")}
-          >
+          <button className={styles["sidebar-button"]} onClick={() => changePage("search")}>
             Search Employee
           </button>
 
-          <button
-            className={styles["sidebar-button"]}
-            onClick={() => handlePageChange("history")}
-          >
+          <button className={styles["sidebar-button"]} onClick={() => changePage("history")}>
             Employee Leave History
           </button>
 
-          <button
-            className={styles["sidebar-button"]}
-            onClick={() => handlePageChange("approve")}
-          >
+          <button className={styles["sidebar-button"]} onClick={() => changePage("approve")}>
             Approve Leave Request
           </button>
 
-          <button
-            className={styles["sidebar-button"]}
-            onClick={() => handlePageChange("balance")}
-          >
+          <button className={styles["sidebar-button"]} onClick={() => changePage("balance")}>
             Team Leave Balance
           </button>
 
-          <button
-            className={styles["sidebar-button"]}
-            onClick={() => handlePageChange("reject")}
-          >
+          <button className={styles["sidebar-button"]} onClick={() => changePage("reject")}>
             Reject Leave Request
           </button>
 
         </nav>
 
-        {/* Logout */}
         <div className={styles["sidebar-logout"]}>
-          <button>
-            ↪ Logout
-          </button>
+          <button>↪ Logout</button>
         </div>
-
       </aside>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Menu */}
       {menuOpen && (
         <div
           className={styles["menu-overlay"]}
@@ -97,29 +69,21 @@ function ManagerDashboard() {
       {/* Main Content */}
       <div className={styles["main-content"]}>
 
-        {/* Navbar */}
         <header className={styles.navbar}>
-
           <div className={styles["navbar-left"]}>
 
-            {/* Hamburger Button */}
             <button
-              className={styles["hamburger-button"]}
+              className={styles["menu-button"]}
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle navigation menu"
-              aria-expanded={menuOpen}
             >
               ☰
             </button>
 
             <img src={logo} alt="Logo" />
             <span>Leave Management</span>
-
           </div>
 
-          {/* Profile */}
           <div className={styles["navbar-right"]}>
-
             <button
               className={styles["profile-button"]}
               onClick={() => setProfileOpen(!profileOpen)}
@@ -130,69 +94,46 @@ function ManagerDashboard() {
             {profileOpen && (
               <div className={styles["profile-dropdown"]}>
                 <h3>Manager Profile</h3>
-
-                <p>
-                  <strong>Name:</strong> Manager Name
-                </p>
-
-                <p>
-                  <strong>ID:</strong> Manager ID
-                </p>
+                <p><strong>Name:</strong> Manager Name</p>
+                <p><strong>ID:</strong> Manager ID</p>
               </div>
             )}
-
           </div>
-
         </header>
 
-        {/* Page Content */}
         <div className={styles["page-content"]}>
 
           {activePage === "dashboard" && (
-                 <div className={styles["home-dashboard"]}>
+            <div className={styles["home-dashboard"]}>
+              <h2>Manager Approver </h2>
 
-                    <h2>Manager / Approver View</h2>
+              <div className={styles["summary-cards"]}>
+                <div className={styles["summary-card"]}>
+                  <h3></h3>
+                  <p>Pending Requests</p>
+                </div>
 
-                    <div className={styles["summary-cards"]}>
+                <div className={styles["summary-card"]}>
+                  <h3></h3>
+                  <p>Approved This Month</p>
+                </div>
+              </div>
 
-                     <div className={styles["summary-card"]}>
-                         <h3>8</h3>
-                             <p>Pending Requests</p>
-                                 </div>
-
-                                <div className={styles["summary-card"]}>
-                                      <h3>14</h3>
-                                       <p>Approved This Month</p>
-                                        </div>
-
-                                           </div>
-
-                             {/* Pending Requests */}
-                          <div className={styles["pending-section"]}>
-                               
-
-                           <PendingRequests />
-                         </div>
-
-                        </div>
-                                                          )}
+              <div className={styles["pending-section"]}>
+                <PendingRequests />
+              </div>
+            </div>
+          )}
 
           {activePage === "pending" && <PendingRequests />}
-
           {activePage === "search" && <SearchEmployee />}
-
           {activePage === "history" && <EmployeeLeaveHistory />}
-
           {activePage === "approve" && <ApproveLeaveRequest />}
-
           {activePage === "balance" && <TeamLeaveBalance />}
-
           {activePage === "reject" && <RejectLeaveRequest />}
 
         </div>
-
       </div>
-
     </div>
   );
 }

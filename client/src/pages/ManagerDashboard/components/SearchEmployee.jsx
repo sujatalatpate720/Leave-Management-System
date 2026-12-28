@@ -18,12 +18,8 @@ function SearchEmployee() {
       </p>
 
       <div className={styles["employee-search-box"]}>
-        <input
-          type="text"
-          placeholder="Enter Employee ID"
-          value={employeeId}
-          onChange={(e) => setEmployeeId(e.target.value)}
-        />
+        <input type="text" id="employeeId" name="employeeId" placeholder="Enter Employee ID" value={employeeId}
+                                  onChange={(e) => setEmployeeId(e.target.value)}/>
 
         <button onClick={handleSearch}>
           Search

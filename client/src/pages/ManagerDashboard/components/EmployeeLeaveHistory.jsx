@@ -13,16 +13,13 @@ function EmployeeLeaveHistory() {
 
       <div className={styles["history-filters"]}>
 
-        <input
-          type="text"
-          placeholder="Search Employee..."
-        />
+        <input type="text" id="searchEmployee" name="searchEmployee" placeholder="Search Employee..."/>
 
        
 
         <div className={styles["date-filter"]}>
           <label>From:</label>
-          <input type="date" />
+          <input type="date"/>
         </div>
 
         <div className={styles["date-filter"]}>
