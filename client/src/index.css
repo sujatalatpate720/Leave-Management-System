@@ -17,8 +17,8 @@
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
+  color-scheme: light;
+background: #f7f6fc;
   background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -54,13 +54,15 @@ body {
   margin: 0;
 }
 
+
 #root {
   width: 100%;
   max-width: 100%;
+  min-height: 100vh;
   margin: 0;
+  padding: 0;
   text-align: left;
   border: none;
-  min-height: 100vh;
   display: block;
   box-sizing: border-box;
 }
