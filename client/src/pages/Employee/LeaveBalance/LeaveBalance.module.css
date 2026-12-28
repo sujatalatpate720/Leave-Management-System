@@ -1,0 +1,187 @@
+
+.leaveBalanceContainer {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 28px;
+  background: #ffffff;
+  min-height: calc(100vh - 80px);
+}
+
+/* Page Header */
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.pageHeader h2 {
+  color: #1d3e60;
+  font-size: 21px;
+  margin: 0 0 14px;
+}
+
+.pageHeader p {
+  color: #7b8490;
+  font-size: 12px;
+  margin: 0;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #172b3d;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 8px;
+}
+
+/* Summary Section */
+
+.summarySection {
+  border: 1px solid #d2d2d2;
+  border-radius: 36px;
+  padding: 16px 36px 40px;
+  margin-bottom: 28px;
+  min-height: 200px;
+  box-sizing: border-box;
+}
+
+.summarySection h3 {
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0 0 40px;
+  color: #222;
+}
+
+.summaryCards {
+  display: flex;
+  align-items: center;
+  gap: 75px;
+  flex-wrap: wrap;
+}
+
+.balanceCard {
+  width: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.balanceNumber {
+  width: 145px;
+  height: 80px;
+  border: 1px solid;
+  border-radius: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 21px;
+  color: #333;
+}
+
+.balanceCard span {
+  font-size: 13px;
+  color: #333;
+}
+
+.casual .balanceNumber {
+  background: #f5f2ff;
+  border-color: #88809f;
+}
+
+.sick .balanceNumber {
+  background: #ffdabd;
+  border-color: #e18b39;
+}
+
+.privilege .balanceNumber {
+  background: #dce8c7;
+  border-color: #8c9e5b;
+}
+
+/* Table */
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.balanceTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.balanceTable th {
+  background: #5485bc;
+  color: #ffffff;
+  padding: 12px 10px;
+  border: 2px solid #ffffff;
+  font-weight: 600;
+}
+
+.balanceTable td {
+  padding: 12px 10px;
+  border: 2px solid #ffffff;
+  color: #333;
+}
+
+.balanceTable tbody tr:nth-child(odd) {
+  background: #d0d9e9;
+}
+
+.balanceTable tbody tr:nth-child(even) {
+  background: #e5e9f1;
+}
+
+.noRecords {
+  text-align: center;
+  padding: 25px !important;
+}
+
+/* Loading and Error */
+
+.message {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+}
+
+.errorMessage {
+  text-align: center;
+  padding: 30px;
+  color: #dc2626;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .leaveBalanceContainer {
+    padding: 12px;
+  }
+
+  .summarySection {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .summaryCards {
+    justify-content: center;
+    gap: 25px;
+  }
+
+  .pageHeader h2 {
+    font-size: 18px;
+  }
+
+  .balanceTable {
+    min-width: 600px;
+  }
+}

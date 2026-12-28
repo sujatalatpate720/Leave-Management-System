@@ -28,9 +28,9 @@ const iconMap = {
   "user-check": UserCheck
 };
 
-function Sidebar({ menus = [], selectedPath, onMenuSelect }) {
+function Sidebar({ menus = [], selectedPath, onMenuSelect, isOpen, onClose }) {
   return (
-    <aside className={style.appSidebar}>
+    <aside className={`${style.appSidebar} ${isOpen ? style.sidebarOpen : ""}`}>
       <nav className={style.sidebarMenu}>
         {menus.map((menu) => {
           const Icon = iconMap[menu.icon];
@@ -42,7 +42,10 @@ function Sidebar({ menus = [], selectedPath, onMenuSelect }) {
               className={`${style.sidebarMenuItem} ${
                 selectedPath === menu.path ? style.active : ""
               }`}
-              onClick={() => onMenuSelect(menu)}
+            onClick={() => {
+  onMenuSelect(menu);
+  onClose();
+}}
             >
               <span className={style.sidebarIcon}>
                 {Icon && <Icon size={19} strokeWidth={2} />}

@@ -19,6 +19,12 @@ const getMenusByRole = async (req, res) => {
       });
     }
 
+    if (!req.user.roles.includes(role)) {
+  return res.status(403).json({
+    message: "You are not authorized to access this role's menus"
+  });
+}
+
     const menus = await Menu.find({
       allowedRoles: role,
       isActive: true

@@ -1,7 +1,21 @@
+import { useMsal } from "@azure/msal-react";
+import { UserCircle, Menu, X } from "lucide-react";
 import style from "../Header/Header.module.css"
 import logo from "../../assets/3.png"
 
-function Header({ roles = [], selectedRole, onRoleChange }) {
+function Header({
+  roles = [],
+  selectedRole,
+  onRoleChange,
+  isMobileMenuOpen,
+  onMenuToggle
+}) {
+  const {instance} = useMsal();
+
+  const account = instance.getActiveAccount();
+
+  const employeeName = account?.name || account?.username || "Employee";
+
   return (
     <header className={style.appHeader}>
 
@@ -12,7 +26,8 @@ function Header({ roles = [], selectedRole, onRoleChange }) {
         <h3>LEAVE MANAGEMENT</h3>
       </div>
 
-      {roles.some(role => ["Supervisor", "HR"].includes(role)) && (
+
+      {roles.length > 1 && roles.some(role => ["Supervisor", "HR"].includes(role)) && (
   <div className={style.roleSwitcher}>
     <label htmlFor="roleSelect" style={{marginRight:"10px"}}>Switch Role:</label>
 
@@ -29,7 +44,18 @@ function Header({ roles = [], selectedRole, onRoleChange }) {
     </select>
   </div>
 )}
-
+<div className={style.employeeProfile}>
+  <UserCircle size={25} />
+  <span>{employeeName}</span>
+</div>
+<button
+  type="button"
+  className={style.mobileMenuButton}
+  onClick={onMenuToggle}
+  aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+>
+  {isMobileMenuOpen ? <X size={25} /> : <Menu size={25} />}
+</button>
     </header>
   );
 }
