@@ -8,6 +8,7 @@ import Sidebar from "../Sidebar/Sidebar";
 import ApplyLeave from "../../pages/Employee/ApplyLeave/ApplyLeave";
 import LeaveRequests from "../../pages/Employee/LeaveRequests/MyLeaveRequests";
 import LeaveBalance from "../../pages/Employee/LeaveBalance/LeaveBalance";
+import PendingRequests from "../../pages/ManagerDashboard/components/PendingRequests";
 
 import style from "../Home/Home.module.css";
 
@@ -165,10 +166,12 @@ return (
   <LeaveBalance
     onBack={() => setSelectedMenu(null)}
   />
-  ) : 
-  (
-    <h2>HOME PAGE</h2>
-  )}
+) : selectedMenu?.path === "/leave-review" &&
+  selectedRole === "Supervisor" ? (
+  <PendingRequests />
+) : (
+  <h2>HOME PAGE</h2>
+)}
 </main>
 
       </div>

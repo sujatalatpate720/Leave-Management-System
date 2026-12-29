@@ -287,9 +287,126 @@ const getMyLeaveRequests = async (req, res) => {
     });
     }
 }
+// Get all pending leave requests (Supervisor / HR)
+const getPendingLeaveRequests = async (req, res) => {
+    try {
+        const leaveRequests = await LeaveApplication.find({
+            status: "Pending"
+        }).sort({ submittedAt: -1 });
+
+        return res.status(200).json(leaveRequests);
+
+    } catch (error) {
+        console.error("Get Pending Leave Requests Error:", error);
+
+        return res.status(500).json({
+            message: "Unable to retrieve pending leave requests."
+        });
+    }
+};
+
+// Approve leave request (Supervisor / HR)
+const approveLeaveRequest = async (req, res) => {
+    try {
+        const { requestId } = req.params;
+
+        const leaveRequest = await LeaveApplication.findOneAndUpdate(
+            {
+                requestId,
+                status: "Pending"
+            },
+            {
+                status: "Approved"
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!leaveRequest) {
+            return res.status(404).json({
+                message: "Pending leave request not found."
+            });
+        }
+
+        return res.status(200).json({
+            message: "Leave request approved successfully.",
+            leaveRequest
+        });
+
+    } catch (error) {
+        console.error("Approve Leave Request Error:", error);
+
+        return res.status(500).json({
+            message: "Unable to approve leave request."
+        });
+    }
+};
+
+// Reject leave request (Supervisor / HR)
+const rejectLeaveRequest = async (req, res) => {
+    try {
+        const { requestId } = req.params;
+
+        const leaveRequest = await LeaveApplication.findOneAndUpdate(
+            {
+                requestId,
+                status: "Pending"
+            },
+            {
+                status: "Rejected"
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+        );
+
+        if (!leaveRequest) {
+            return res.status(404).json({
+                message: "Pending leave request not found."
+            });
+        }
+
+        return res.status(200).json({
+            message: "Leave request rejected successfully.",
+            leaveRequest
+        });
+
+    } catch (error) {
+        console.error("Reject Leave Request Error:", error);
+
+        return res.status(500).json({
+            message: "Unable to reject leave request."
+        });
+    }
+};
+
+// Get all approved leave requests (Supervisor / HR)
+const getApprovedLeaveRequests = async (req, res) => {
+    try {
+        const leaveRequests = await LeaveApplication.find({
+            status: "Approved"
+        }).sort({ submittedAt: -1 });
+
+        return res.status(200).json(leaveRequests);
+
+    } catch (error) {
+        console.error("Get Approved Leave Requests Error:", error);
+
+        return res.status(500).json({
+            message: "Unable to retrieve approved leave requests."
+        });
+    }
+};
 
 module.exports = {
-  submitLeaveApplication,
-  getMyLeaveRequests
+    submitLeaveApplication,
+    getMyLeaveRequests,
+    getPendingLeaveRequests,
+    approveLeaveRequest,
+    rejectLeaveRequest,
+    getApprovedLeaveRequests
 };
 

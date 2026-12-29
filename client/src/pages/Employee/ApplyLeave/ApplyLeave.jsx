@@ -189,7 +189,6 @@ const handleSubmit = async (e) => {
         <option value="Sick">Sick Leave</option>
         <option value="Privilege">Privilege Leave</option>
         <option value="Maternity">Maternity Leave</option>
-        <option value="Compensatory">Compensatory Leave</option>
       </select>
     </div>
 
